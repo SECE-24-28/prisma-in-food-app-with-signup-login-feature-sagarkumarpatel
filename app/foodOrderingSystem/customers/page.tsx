@@ -1,17 +1,36 @@
-async function getCustomers() {
-  const res = await fetch("http://localhost:3000/api/customers", {
-    cache: "no-store",
-  });
+"use client";
 
-  if (!res.ok) {
-    throw new Error("Failed to fetch customers");
-  }
+import { useEffect, useState } from "react";
 
-  return res.json();
+interface Customer {
+  cust_id: number;
+  name: string;
+  email: string;
 }
 
-export default async function CustomersPage() {
-  const customers = await getCustomers();
+export default function CustomersPage() {
+  const [customers, setCustomers] = useState<Customer[]>([]);
+
+  async function fetchCustomers() {
+    const res = await fetch("/api/customers");
+    const data = await res.json();
+
+    setCustomers(data);
+  }
+
+  async function deleteCustomer(id: number) {
+    const res = await fetch(`/api/customers?id=${id}`, {
+      method: "DELETE",
+    });
+
+    if (res.ok) {
+      fetchCustomers();
+    }
+  }
+
+  useEffect(() => {
+    fetchCustomers();
+  }, []);
 
   return (
     <div style={{ padding: "20px" }}>
@@ -20,13 +39,25 @@ export default async function CustomersPage() {
       {customers.length === 0 ? (
         <p>No customers found</p>
       ) : (
-        <ul>
-          {customers.map((customer: any) => (
-            <li key={customer.cust_id}>
-              <strong>{customer.name}</strong> - {customer.email}
-            </li>
-          ))}
-        </ul>
+        customers.map((customer) => (
+          <div
+            key={customer.cust_id}
+            style={{
+              marginBottom: "10px",
+              border: "1px solid gray",
+              padding: "10px",
+            }}
+          >
+            <h3>{customer.name}</h3>
+            <p>{customer.email}</p>
+
+            <button
+              onClick={() => deleteCustomer(customer.cust_id)}
+            >
+              Delete
+            </button>
+          </div>
+        ))
       )}
     </div>
   );
