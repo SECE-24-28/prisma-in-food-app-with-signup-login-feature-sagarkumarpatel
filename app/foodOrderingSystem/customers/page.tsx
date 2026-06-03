@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 interface Customer {
   cust_id: number;
@@ -36,6 +37,15 @@ export default function CustomersPage() {
     <div style={{ padding: "20px" }}>
       <h1>Customers List</h1>
 
+      <br />
+
+      <Link href="/foodOrderingSystem/customers/addCustomer">
+        <button>Add Customer</button>
+      </Link>
+
+      <br />
+      <br />
+
       {customers.length === 0 ? (
         <p>No customers found</p>
       ) : (
@@ -50,6 +60,10 @@ export default function CustomersPage() {
           >
             <h3>{customer.name}</h3>
             <p>{customer.email}</p>
+
+              <Link href={`/foodOrderingSystem/customers/edit/${customer.cust_id}`}>
+                   <button>Edit</button>
+              </Link>
 
             <button
               onClick={() => deleteCustomer(customer.cust_id)}

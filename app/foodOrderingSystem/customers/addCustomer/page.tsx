@@ -27,7 +27,7 @@ export default function AddCustomerPage() {
 
     if (res.ok) {
       alert("Customer added successfully!");
-      router.push("/customers"); // redirect to list page
+      router.push("/foodOrderingSystem/customers"); // redirect to list page
     } else {
       alert("Failed to add customer");
     }
@@ -38,7 +38,7 @@ export default function AddCustomerPage() {
       <h1>Add Customer</h1>
 
       <form onSubmit={handleSubmit}>
-        <div>
+        
           <input
             type="text"
             placeholder="Name"
@@ -46,9 +46,8 @@ export default function AddCustomerPage() {
             onChange={(e) => setName(e.target.value)}
             required
           />
-        </div>
-
-        <div>
+          <br /><br />
+        
           <input
             type="email"
             placeholder="Email"
@@ -56,9 +55,9 @@ export default function AddCustomerPage() {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-        </div>
+        <br /><br />
 
-        <div>
+        
           <input
             type="password"
             placeholder="Password"
@@ -66,7 +65,7 @@ export default function AddCustomerPage() {
             onChange={(e) => setPassword(e.target.value)}
             required
           />
-        </div>
+           <br /><br />
 
         <button type="submit" disabled={loading}>
           {loading ? "Adding..." : "Add Customer"}
